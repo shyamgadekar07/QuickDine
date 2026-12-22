@@ -1,0 +1,61 @@
+
+> quickdine@2.0.0 test
+> cd server && node test.mjs && cd ../client && node render-test.cjs && node render-test.cjs route-table/test && node render-test.cjs route-dashboard user && node render-test.cjs route-dashboard owner && node render-test.cjs route-dashboard admin
+
+1 GET health 200
+2 POST auth/register 400
+3 POST auth/login 200
+4 POST auth/login 200
+5 POST auth/login 200
+6 POST auth/register 201
+7 POST auth/register 409
+8 GET admin/stats 403
+9 GET owner/bookings 401
+10 GET restaurants?search=Italian 200
+11 GET owner/restaurant 200
+12 POST bookings 409
+13 POST bookings 409
+14 POST bookings 409
+15 POST bookings 201
+16 POST bookings 409
+17 GET restaurants/l-essence/availability?date=2026-12-23 200
+18 GET bookings/my 200
+19 GET owner/bookings 200
+20 PUT bookings/6b290641a4775a528de5ff77/reschedule 404
+21 PUT bookings/6b290641a4775a528de5ff77/reschedule 403
+22 PUT bookings/6b290641a4775a528de5ff77/reschedule 400
+23 PUT bookings/6b290641a4775a528de5ff77/reschedule 409
+24 GET restaurants/l-essence/availability?date=2026-12-23 200
+25 PUT bookings/6b290641a4775a528de5ff77/reschedule 200
+26 GET restaurants/l-essence/availability?date=2026-12-23 200
+27 PUT bookings/6b290641a4775a528de5ff77/reschedule 200
+28 GET restaurants/l-essence/availability?date=2026-12-23 200
+29 PUT bookings/6b290641a4775a528de5ff77/cancel 404
+30 PUT bookings/6b290641a4775a528de5ff77/cancel 200
+31 PUT bookings/6b290641a4775a528de5ff77/reschedule 409
+32 PUT bookings/6b290641a4775a528de5ff77/cancel 409
+33 POST auth/login 400
+34 POST auth/login 400
+35 PUT owner/restaurant 400
+36 GET restaurants/l-essence/availability?date=2026-12-23 200
+37 GET restaurants/l-essence/availability?date=2026-12-23 200
+38 PUT owner/bookings/6b290641a4775a528de5ff78/status 200
+39 POST auth/register 201
+40 POST owner/restaurant 409
+41 POST owner/restaurant 200
+42 GET restaurants/new-place 404
+43 PUT admin/restaurants/6b290641a4775a528de5ff7a/approve 200
+44 PUT owner/restaurant 200
+45 PUT admin/restaurants/6b290641a4775a528de5ff7a/approve 200
+46 GET admin/restaurants 200
+47 GET admin/stats 200
+48 GET restaurants/new-place 200
+PASS: 48 API checks, static assets, concurrent reservation and restart persistence
+Rendered Test venue
+Rendered Reserve a table
+Rendered Reservation history
+Rendered Guest reservations
+Rendered Restaurant approvals
+QuickDine demo http://127.0.0.1:43969
+PASS 1280 search, saves, booking, change, owner, admin, cancellation and width checks
+PASS 390 search, saves, booking, change, owner, admin, cancellation and width checks
